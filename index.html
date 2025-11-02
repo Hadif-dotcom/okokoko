@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NASA Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="hero">
+            <h1>🌌 NASA Explorer</h1>
+            <p>Explore NASA space images and Mars rover photos.</p>
+        </header>
+
+        <nav class="api-selector">
+            <button class="api-tab active" data-api="nasa">🌌 NASA Space</button>
+            <button class="api-tab" data-api="cats">🐱 Cats</button>
+        </nav>
+
+        <main class="main-content">
+            <!-- API Configuration Panel -->
+            <div class="config-panel">
+                <h2>⚙️ API Configuration</h2>
+                <div class="api-config">
+                    <div class="config-item">
+                        <label for="nasaKey">NASA API Key:</label>
+                        <input type="password" id="nasaKey" placeholder="Get from api.nasa.gov (or use DEMO_KEY)">
+                        <button onclick="testNASAAPI()" class="test-btn">Test</button>
+                    </div>
+                    <div class="config-status" id="configStatus">
+                        <p>Enter your NASA API key to get started.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="cats-panel" class="api-panel">
+                <h2>🐱 Cat Images</h2>
+                <div class="search-section">
+                    <button onclick="getRandomCats()" class="btn primary">Get Cats</button>
+                    <button onclick="loadMoreCats()" class="btn tertiary">Load 100 More</button>
+                </div>
+                <div class="cats-meta" style="margin-bottom: 0.5rem; color: #4a5568; font-weight: 600;">
+                    <span id="catsCount">Showing 0 cats</span>
+                </div>
+                <div id="catsResults" class="results-area">
+                    <div class="placeholder">
+                        <h3>🐾 Cat Gallery</h3>
+                        <p>Load a selection of random cat images.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NASA Panel Only -->
+            <div id="nasa-panel" class="api-panel active">
+                <h2>🌌 NASA Space Images</h2>
+                <div class="search-section">
+                    <input type="date" id="nasaDate" max="2024-12-31">
+                    <button onclick="getNASAImage()" class="btn primary">Get Space Image</button>
+                    <button onclick="getTodaysNASAImage()" class="btn secondary">Today's Image</button>
+                    <button onclick="getMarsPhotos()" class="btn tertiary">Mars Rover Photos</button>
+                    <button onclick="loadNASADashboard()" class="btn tertiary">APOD + Mars (Parallel)</button>
+                    <button onclick="getAstroData()" class="btn tertiary">Asteroid Data</button>
+                </div>
+                <div id="nasaResults" class="results-area">
+                    <div class="placeholder">
+                        <h3>🌠 NASA Space Explorer</h3>
+                        <p>Discover amazing space images and learn about our universe!</p>
+                        <ul>
+                            <li>📅 Astronomy Picture of the Day</li>
+                            <li>🚀 Mars Rover photography</li>
+                            <li>🌌 Deep space imagery</li>
+                            <li>📚 Scientific explanations</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Loading Overlay -->
+        <div id="loadingOverlay" class="loading-overlay hidden">
+            <div class="loading-content">
+                <div class="multi-spinner">
+                    <div class="spinner spinner1"></div>
+                    <div class="spinner spinner2"></div>
+                    <div class="spinner spinner3"></div>
+                </div>
+                <p id="loadingMessage">Loading API data...</p>
+            </div>
+        </div>
+
+        <!-- Error Toast -->
+        <div id="errorToast" class="error-toast hidden">
+            <div class="toast-content">
+                <span class="toast-icon">⚠️</span>
+                <span id="errorMessage">Something went wrong!</span>
+                <button onclick="hideErrorToast()" class="toast-close">×</button>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <p>🚀 Powered by NASA Open APIs</p>
+            <p>Explore APOD and Mars Rover photos.</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
